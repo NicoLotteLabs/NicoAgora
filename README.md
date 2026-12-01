@@ -1,6 +1,6 @@
-# AI Debate V0.4 | NicoLotte Labs
+# NicoAgora V0.4 | NicoLotte Labs
 
-Deux modèles de langage locaux, deux ordinateurs, un sujet. AI Debate est un prototype Windows d'expérimentation sur le dialogue entre agents : argumentation, contradictions, répétitions et coopération.
+Deux modèles de langage locaux, deux ordinateurs, un sujet. NicoAgora est un prototype Windows d'expérimentation sur le dialogue entre agents : argumentation, contradictions, répétitions et coopération.
 
 ## Fonctionnalités
 

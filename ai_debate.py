@@ -1,4 +1,4 @@
-"""NicoLotte Labs AI Debate 0.4: a bounded two-machine experiment."""
+"""NicoLotte Labs NicoAgora 0.4: a bounded two-machine experiment."""
 import argparse,json,threading,time,queue,datetime,tkinter as tk
 from tkinter import ttk,messagebox,filedialog
 from pathlib import Path
@@ -9,11 +9,11 @@ MODES={'Debat contradictoire':'debate','Recherche de consensus':'cooperation','D
 class Debate:
     def __init__(self,root,share,model):
         self.root=root;self.share=share;self.model=model;self.events=queue.Queue();self.stop=threading.Event();self.active=False;self.session=0;self.history=[];self.data={};self.deadline=0
-        root.title('AI Debate V0.4 | NicoLotte Labs');root.geometry('880x670');root.minsize(700,500);root.configure(bg=BG)
+        root.title('NicoAgora V0.4 | NicoLotte Labs');root.geometry('880x670');root.minsize(700,500);root.configure(bg=BG)
         style=ttk.Style(root);style.theme_use('clam');style.configure('TFrame',background=BG);style.configure('TLabel',background=BG,foreground=FG);style.configure('TButton',padding=7);style.configure('TCombobox',padding=4)
         head=ttk.Frame(root,padding=16);head.pack(fill='x')
-        tk.Label(head,text='AI DEBATE',font=('Segoe UI',22,'bold'),bg=BG,fg=FG).pack(anchor='w')
-        tk.Label(head,text='NIC OLOTTE LABS  /  EXPERIENCE MULTI-AGENTS'.replace('NIC O','NICO'),font=('Segoe UI',10),bg=BG,fg=BLUE).pack(anchor='w')
+        tk.Label(head,text='NICOAGORA',font=('Segoe UI',22,'bold'),bg=BG,fg=FG).pack(anchor='w')
+        tk.Label(head,text='NICOLOTTE LABS  /  QUAND LES INTELLIGENCES SE RENCONTRENT',font=('Segoe UI',10),bg=BG,fg=BLUE).pack(anchor='w')
         tk.Label(head,text='CATHERINE  /  '+model+'       |       DAISY  /  qwen3:8b',font=('Segoe UI',11,'bold'),bg=BG,fg=VIOLET).pack(anchor='w',pady=(8,0))
         form=ttk.Frame(root,padding=(16,0,16,12));form.pack(fill='x')
         ttk.Label(form,text='Sujet public de l experience').pack(anchor='w')
@@ -103,7 +103,7 @@ class Debate:
         if self.active:self.status.set(getattr(self,'speaker','Preparation')+'  |  '+str(max(0,int(self.deadline-time.time()+.999)))+' s  |  '+str(len(self.history))+' interventions')
         self.root.after(100,self.poll)
     def export(self):
-        path=filedialog.asksaveasfilename(defaultextension='.json',filetypes=[('JSON','*.json'),('Texte','*.txt')],initialfile='AI-Debate-'+datetime.datetime.now().strftime('%Y%m%d-%H%M%S'))
+        path=filedialog.asksaveasfilename(defaultextension='.json',filetypes=[('JSON','*.json'),('Texte','*.txt')],initialfile='NicoAgora-'+datetime.datetime.now().strftime('%Y%m%d-%H%M%S'))
         if not path:return
         if path.lower().endswith('.txt'):
             text=self.data['topic']+'\n'+self.data['started']+'\n'+self.data.get('reason','')+'\n\n'+'\n\n'.join(x['speaker']+' ('+str(x['seconds'])+' s)\n'+x['text'] for x in self.history)

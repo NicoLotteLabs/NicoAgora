@@ -1,4 +1,4 @@
-"""AI Debate transport and bounded, tool-free Ollama generation."""
+"""NicoAgora transport and bounded, tool-free Ollama generation."""
 import json, time, uuid, urllib.request, re, difflib, unicodedata
 from pathlib import Path
 DEFAULT_MODEL='qwen3:1.7b'

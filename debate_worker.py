@@ -1,4 +1,4 @@
-"""Daisy AI Debate worker: local inference only, no action execution."""
+"""Daisy NicoAgora worker: local inference only, no action execution."""
 import argparse, json, time, msvcrt
 from pathlib import Path
 from debate_core import atomic,generate,valid
