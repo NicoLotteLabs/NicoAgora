@@ -3,9 +3,10 @@ import json,sys,io,wave,time
 from pathlib import Path
 import numpy as np,sounddevice as sd
 from piper import PiperVoice
+from debate_voice import clean_speech
 def main():
     data=json.load(sys.stdin)
-    text=data['text'][:800]
+    text=clean_speech(data['text'][:800])
     voice=PiperVoice.load(str(Path(__file__).parent/'voices'/'fr_FR-siwis-medium.onnx'))
     buf=io.BytesIO()
     with wave.open(buf,'wb') as wav:voice.synthesize_wav(text,wav)

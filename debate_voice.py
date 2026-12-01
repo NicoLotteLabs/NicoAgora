@@ -17,8 +17,23 @@ $v.Rate=[int]$payload.rate
 $v.Volume=75
 [void]$v.Speak([string]$payload.text,16)
 """
+def clean_speech(text):
+    """Remove Markdown and decorative symbols from the spoken copy only."""
+    import re,unicodedata
+    text=unicodedata.normalize("NFC",text)
+    text=re.sub(r"!?\[([^\]]+)\]\([^\n)]*\)",r"\1",text)
+    text=re.sub(r"(?m)^\s*(?:#{1,6}\s+|>\s*|[-+*]\s+)", "",text)
+    text=re.sub(r"(?<=\d)\s*[~\u223c\u2248\u02dc\uff5e]\s*(?=\d)"," a environ ",text)
+    text=re.sub(r"[~\u223c\u2248\u02dc\uff5e]+\s*(?=\d)","environ ",text)
+    text=re.sub(r"[~\u223c\u2248\u02dc\uff5e*_`#]+"," ",text)
+    text=re.sub(r"[\u200b-\u200f\u202a-\u202e\u2060\ufeff]","",text)
+    text=re.sub(r"\s+"," ",text).strip()
+    return text
+
 def speak(text,speaker,deadline,cancel=lambda:False):
     import json
+    text=clean_speech(text)
+    if not text:return 'unavailable'
     if cancel() or time.time()>=deadline:return 'stopped'
     p=None
     try:

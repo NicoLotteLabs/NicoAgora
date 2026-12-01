@@ -33,4 +33,10 @@ class DebateTests(unittest.TestCase):
             self.assertEqual(g.call_count,2)
     def test_private(self):
         self.assertFalse(c.valid(dict(self.req(),topic='Mon mot de passe est confidentiel')))
+class SpeechTests(unittest.TestCase):
+    def test_speech_markup(self):
+        from debate_voice import clean_speech
+        cases=[('**Bonjour** ~~~ Catherine','Bonjour Catherine'),('~~Un argument~~ *important*','Un argument important'),('### Titre\n- Une idee','Titre Une idee'),('~~ ~',''),('~ 10 personnes','environ 10 personnes'),('[exemple](https://example.com)','exemple'),('Pourquoi ?','Pourquoi ?'),('\u223c 10 personnes','environ 10 personnes'),('Une idee \u2248 10','Une idee environ 10'),('\u02dc Bonjour \uff5e','Bonjour')]
+        for raw,expected in cases:
+            with self.subTest(raw=raw):self.assertEqual(clean_speech(raw),expected)
 if __name__=='__main__':unittest.main()
