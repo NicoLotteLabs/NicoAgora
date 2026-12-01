@@ -64,4 +64,4 @@ Les réponses et éventuelles synthèses ne sont pas des preuves scientifiques. 
 python -m unittest -v test_debate_core
 ```
 
-Projet expérimental de NicoLotte Labs. Les sources sont publiées pour consultation. Les droits de réutilisation et de redistribution restent à définir.
+Projet experimental de NicoLotte Labs. Voir le fichier LICENSE pour les conditions de reutilisation du code.
