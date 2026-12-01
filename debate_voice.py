@@ -43,7 +43,7 @@ def speak(text,speaker,deadline,cancel=lambda:False):
             cmd=[str(piper),str(local/'piper_local.py')]
         else:cmd=['powershell.exe','-NoProfile','-NonInteractive','-Command',PS]
         p=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW)
-        p.stdin.write(json.dumps({'text':text[:800],'rate':0 if speaker=='Catherine' else -1},ensure_ascii=False).encode('utf-8'));p.stdin.close()
+        p.stdin.write(json.dumps({'text':text[:800],'rate':0 if speaker=='Catherine' else -1},ensure_ascii=True).encode('utf-8'));p.stdin.close()
         while p.poll() is None:
             if cancel() or time.time()>=deadline:
                 p.terminate();p.wait(timeout=3);return 'stopped'
